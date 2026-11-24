@@ -18,7 +18,7 @@ class PortfolioTests(TestCase):
         self.assertContains(response, "Dungeon Descent")
         self.assertContains(response, "Blockwood")
         self.assertNotContains(response, "projects/images/")
-        self.assertEqual(len(response.context["projects"]), 5)
+        self.assertEqual(len(response.context["projects"]), 7)
 
     def test_search_filters_server_rendered_projects(self):
         response = self.client.get("/", {"q": "Python"})
@@ -28,7 +28,7 @@ class PortfolioTests(TestCase):
     def test_no_results_and_whitespace(self):
         self.assertContains(self.client.get("/", {"q": "does-not-exist"}), "No projects found.")
         response = self.client.get("/", {"q": "   "})
-        self.assertEqual(len(response.context["projects"]), 5)
+        self.assertEqual(len(response.context["projects"]), 7)
 
     def test_invalid_input_rejected_by_server(self):
         for query in ("x" * 81, "hello\x00there"):
@@ -70,7 +70,7 @@ class PortfolioTests(TestCase):
         call_command("seed_projects", stdout=StringIO())
         project.refresh_from_db()
         self.assertEqual(project.summary, "My updated description")
-        self.assertEqual(Project.objects.count(), 5)
+        self.assertEqual(Project.objects.count(), 7)
 
     def test_admin_requires_login(self):
         response = self.client.get("/admin/")
@@ -98,21 +98,24 @@ class PortfolioTests(TestCase):
         self.assertContains(response, 'href="https://example.com/releases/game.zip"')
         self.assertContains(response, "Download to play")
 
-    def test_every_seeded_project_has_access_screenshots_and_source(self):
+    def test_every_seeded_project_has_access_screenshots_and_public_source_when_available(self):
         for project in Project.objects.all():
             with self.subTest(project=project.slug):
-                self.assertTrue(project.source_url)
                 if project.slug in ("dungeon-descent", "snake"):
                     self.assertFalse(project.demo_url or project.download_url)
                     self.assertNotContains(response := self.client.get(project.get_absolute_url()), "Download to play")
                 else:
                     self.assertTrue(project.demo_url or project.download_url)
                 response = self.client.get(project.get_absolute_url())
-                self.assertContains(response, f'href="{project.source_url}"')
+                if project.source_url:
+                    self.assertContains(response, f'href="{project.source_url}"')
+                    self.assertContains(response, "View code")
+                else:
+                    self.assertEqual(project.slug, "three-doors-down")
+                    self.assertNotContains(response, "View code")
                 if project.demo_url or project.download_url:
                     self.assertContains(response, f'href="{project.demo_url or project.download_url}"')
                 self.assertContains(response, 'href="#screenshots"')
-                self.assertContains(response, "View code")
                 if project.download_url and not project.demo_url:
                     self.assertContains(response, "Python required")
                     self.assertContains(response, project.run_instructions.splitlines()[-1])

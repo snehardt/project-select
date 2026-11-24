@@ -72,10 +72,38 @@ PROJECTS = [
         "controls": "",
         "run_instructions": "Install Python and open a terminal in the project folder.\npython -m pip install pygame==2.6.1\npython main.py",
     },
+    {
+        "title": "Nook", "slug": "nook", "sort_order": 6,
+        "summary": "A collaborative whiteboard for bringing ideas together. Organize notes, diagrams, and tasks on a shared canvas, or start a quick board without an account.",
+        "category": "web", "status": "In development", "technologies": "Elixir, Phoenix, LiveView, PostgreSQL, JavaScript, Tailwind CSS",
+        "description": "Nook is a browser-based whiteboard for brainstorming, planning, and working together. Start a temporary quick board without signing in, or use an account to keep permanent boards. Notes, shapes, connections, checklists, and drawing tools share one flexible canvas.",
+        "works_today": "Quick boards without an account, expiring after seven days of inactivity\nText, colored notes, shapes, checklists, files, icons, and freehand drawing\nShared editing with live cursors, invitations, and owner-approved room joining\nSaved boards, undo and redo, grouping, and zoom and pan controls",
+        "next_steps": "Continue refining the canvas tools and interface\nFurther usability testing and improvements to collaboration and reliability",
+        "limitations": "",
+        "contribution": "I designed and developed Nook, including the whiteboard interface, canvas tools, accounts, and real-time collaboration.",
+        "source_url": "https://github.com/snehardt/applied-programming-hello-world",
+        "demo_url": "https://nook-whiteboard-jfwq.onrender.com/", "demo_label": "Open in browser",
+        "controls": "",
+        "run_instructions": "",
+    },
+    {
+        "title": "Three Doors Down", "slug": "three-doors-down", "sort_order": 7,
+        "summary": "A pixel-art escape game about finding your way out. Explore connected rooms, experiment with tools, and piece together clues to open the main gate.",
+        "category": "game", "status": "Playable", "technologies": "TypeScript, JavaScript, HTML, CSS, Vite, Cloudflare Pages",
+        "description": "Three Doors Down is a point-and-click puzzle adventure across the Hub, Workshop, Lab, Gateworks, and Security Office. Carry tools in two hands, record discoveries in a picture journal, and connect the rooms' puzzles to escape.",
+        "works_today": "Five connected areas with linked mechanical puzzles\nTwo-hand inventory, a picture journal, and optional merchant hints\nA complete escape sequence with saved progress and replay\nOriginal music, sound effects, and volume controls",
+        "next_steps": "Further playtesting and refinement of puzzle clues and interactions\nContinue reviewing the title screen, ending, and overall game flow",
+        "limitations": "The source repository is private.",
+        "contribution": "I designed and developed the game with AI assistance, including the puzzles, programming, pixel-art concepts, and original music.",
+        "source_url": "",
+        "demo_url": "https://three-doors-down.pages.dev/", "demo_label": "Play in browser",
+        "controls": "Click doors and objects to explore. Drag tools from either hand to use them. Open the journal to review discoveries.",
+        "run_instructions": "",
+    },
 ]
 
 class Command(BaseCommand):
-    help = "Add the five initial projects; keep existing project edits intact."
+    help = "Add the portfolio projects; keep existing project edits intact."
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -89,5 +117,7 @@ class Command(BaseCommand):
             ("parachute", "parachute.png", "The current Parachute interface running locally."),
             ("hazardous-lies", "hazardous-lies.png", "Hazardous Lies running locally in the browser."),
             ("snake", "snake.png", "Snake's board rendered with the project's Pygame drawing code."),
+            ("nook", "nook.jpg", "Nook's live home page with a preview of its collaborative whiteboard."),
+            ("three-doors-down", "three-doors-down.jpg", "The Hub in Three Doors Down, captured from the live browser game."),
         ]:
             Screenshot.objects.get_or_create(project=Project.objects.get(slug=slug), asset=f"projects/images/{asset}", defaults={"caption": caption})

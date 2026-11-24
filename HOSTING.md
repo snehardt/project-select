@@ -38,6 +38,7 @@ cd ~/project-select
 git pull --ff-only
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py seed_projects
 python manage.py collectstatic --noinput
 ```
 
