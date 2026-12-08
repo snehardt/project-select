@@ -82,7 +82,7 @@ PROJECTS = [
         "limitations": "",
         "contribution": "I designed and developed Nook, including the whiteboard interface, canvas tools, accounts, and real-time collaboration.",
         "source_url": "https://github.com/snehardt/applied-programming-hello-world",
-        "demo_url": "https://nook-whiteboard-jfwq.onrender.com/", "demo_label": "Open in browser",
+        "demo_url": "https://nookroom.onrender.com/", "demo_label": "Open in browser",
         "controls": "",
         "run_instructions": "",
     },
