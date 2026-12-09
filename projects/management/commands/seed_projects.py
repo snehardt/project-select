@@ -54,7 +54,7 @@ PROJECTS = [
         "limitations": "",
         "contribution": "Built with Michael Becker, Sam Pickett, and Conner Madsen. I built the peer-to-peer connection system and the entire front end, including the animations and interactive visuals. I am continuing to develop these features as the project grows.",
         "source_url": "https://github.com/21beckem/parachute",
-        "demo_url": "https://21beckem.github.io/parachute/index.html", "demo_label": "Open in browser",
+        "demo_url": "https://parachutefiles.com/", "demo_label": "Open in browser",
         "controls": "",
         "run_instructions": "",
     },
